@@ -1,1 +1,1 @@
-from . import UIScorer
+from .ui_scorer import UIScorer
