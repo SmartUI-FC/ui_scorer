@@ -1,3 +1,3 @@
-from module import Module
-from module_score import ModuleScore
-from warning import Warning
+from .warning import Warning
+from .module_score import ModuleScore
+from .module import Module

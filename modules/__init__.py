@@ -1,3 +1,3 @@
-from visual_alignment import VisualAlignmentScorer
-from color_consistency import ColorConsistencyScorer
-from color_contrast import ColorContrastScorer
+from .visual_alignment.visual_alignment import VisualAlignmentScorer
+from .color_consistency.color_consistency import ColorConsistencyScorer
+from .color_contrast.color_contrast import ColorContrastScorer

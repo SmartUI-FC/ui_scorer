@@ -1,4 +1,4 @@
-from module_score import ModuleScore
+from . import ModuleScore
 
 
 class Module:
