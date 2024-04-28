@@ -2,7 +2,7 @@ from models import ModuleScore
 
 
 class Score:
-    score: int = 1
+    score: int = -1
     modular_scores: list[ModuleScore] = []
 
 
