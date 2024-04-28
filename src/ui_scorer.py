@@ -1,9 +1,9 @@
 from .modules import VisualAlignmentScorer
-from .models import Score
+from .models import Module, Score
 
 
 class UIScorer:
-    scorers = []
+    scorers: list[Module] = []
 
     def __init__(
         self,
@@ -17,7 +17,12 @@ class UIScorer:
         image: str,
     ) -> Score:
         score = Score()
+
+        score.score = 0
         for scorer in self.scorers:
-            score.modular_scores.append(scorer.score(image))
+            modular_score = scorer.score(image)
+            score.modular_scores.append(modular_score)
+            score.score += modular_score.score
+        score.score /= len(score.modular_scores)
 
         return score
