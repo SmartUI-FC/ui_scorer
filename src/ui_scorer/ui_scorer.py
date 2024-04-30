@@ -1,5 +1,5 @@
-from .modules import VisualAlignmentScorer
-from .models import Module, Score
+from ui_scorer.modules import VisualAlignmentScorer
+from ui_scorer.models import Module, Score
 
 
 class UIScorer:

@@ -1,4 +1,4 @@
-from models import Module
+from ui_scorer.models import Module
 
 
 class ColorConsistencyScorer(Module):

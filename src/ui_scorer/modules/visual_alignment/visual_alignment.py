@@ -2,7 +2,7 @@ from inference import get_model
 from cv2 import imread
 from cv2.typing import MatLike
 
-from models import Module, ModuleScore
+from ui_scorer.models import Module, ModuleScore
 
 
 class VisualAlignmentScorer(Module):

@@ -1,4 +1,4 @@
-from models import ModuleScore
+from ui_scorer.models.module_score import ModuleScore
 
 
 class Score:

@@ -1,4 +1,4 @@
-from models import ModuleWarning
+from ui_scorer.models.module_warning import ModuleWarning
 
 
 class ModuleScore:
