@@ -1,6 +1,9 @@
+from models import ModuleWarning
+
+
 class ModuleScore:
     score: int = -1
-    warnings: list[Warning] = []
+    warnings: list[ModuleWarning] = []
 
 
 if __name__ == "__main__":
