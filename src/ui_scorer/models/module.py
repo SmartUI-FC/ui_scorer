@@ -1,22 +1,18 @@
 from ui_scorer.models.module_score import ModuleScore
+from abc import ABC, abstractmethod
 
 
-class Module:
+class Module(ABC):
+    @abstractmethod
     def __init__(
         self,
-        _: str = None,  # api key
+        api_key: str = None,
     ) -> None:
-        return
+        pass
 
+    @abstractmethod
     def score(
         self,
-        _: str,  # image path
+        image: str,
     ) -> ModuleScore:
-        return ModuleScore()
-
-
-if __name__ == "__main__":
-    m = Module()
-    ms = m.score("dummy/path")
-    print(ms.score)
-    print(ms.warnings)
+        pass
