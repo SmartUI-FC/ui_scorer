@@ -13,6 +13,6 @@ class Module(ABC):
     @abstractmethod
     def score(
         self,
-        image: str,
+        image_path: str,
     ) -> ModuleScore:
         pass

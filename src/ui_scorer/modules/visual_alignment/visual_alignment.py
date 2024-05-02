@@ -39,13 +39,13 @@ class VisualAlignmentScorer(Module):
 
     def score(
         self,
-        image: str = None,
+        image_path: str = None,
     ) -> ModuleScore:
-        if not isinstance(image, str):
+        if not isinstance(image_path, str):
             # TODO: log or raise error
             return ModuleScore()
 
-        image = imread(image)
+        image = imread(image_path)
 
         boxes = self.get_boxes(image)
 
