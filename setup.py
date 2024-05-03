@@ -2,7 +2,7 @@ from setuptools import find_packages, setup
 
 setup(
     name="ui_scorer",
-    version="0.2.1",
+    version="0.3.0",
     packages=find_packages(where="src"),
     package_dir={"": "src"},
     description="Score the UI of a website screenshot",
