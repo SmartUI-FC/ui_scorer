@@ -7,9 +7,13 @@ class UIScorer:
 
     def __init__(
         self,
-        roboflow_api_key: str = None,
+        api_keys: dict[str, str] = None,
     ) -> None:
-        self.scorers.append(VisualAlignmentScorer(roboflow_api_key))
+        if api_keys is None:
+            api_keys = {}
+        self.scorers.append(
+            VisualAlignmentScorer(api_keys.get("visual_alignment", None))
+        )
         return
 
     def score(
