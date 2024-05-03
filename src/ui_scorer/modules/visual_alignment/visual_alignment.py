@@ -2,7 +2,11 @@ from inference import get_model
 from cv2 import imread
 from cv2.typing import MatLike
 
-from ui_scorer.models import Module, ModuleScore
+from ui_scorer.models import Module, ModuleScore, ModuleWarning
+
+
+class VisualAlignmentWarning(ModuleWarning):
+    locations: list[tuple[int, int]] = []
 
 
 class VisualAlignmentScorer(Module):
