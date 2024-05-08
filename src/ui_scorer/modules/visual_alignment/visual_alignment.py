@@ -36,7 +36,7 @@ class VisualAlignmentScorer(Module):
         boxes: list[dict],
     ) -> ModuleScore:
         # TODO: implement calculations
-        score = ModuleScore()
+        score = ModuleScore(self.__class__.__name__)
         score.score = 1
 
         return score
@@ -47,7 +47,7 @@ class VisualAlignmentScorer(Module):
     ) -> ModuleScore:
         if not isinstance(image_path, str):
             # TODO: log or raise error
-            return ModuleScore()
+            return ModuleScore(self.__class__.__name__)
 
         image = imread(image_path)
 
