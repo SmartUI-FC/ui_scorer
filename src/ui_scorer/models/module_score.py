@@ -3,7 +3,7 @@ from ui_scorer.models.module_warning import ModuleWarning
 
 class ModuleScore:
     name: str
-    score: int = -1
+    score: float = -1
     warnings: list[ModuleWarning]
 
     def __init__(
