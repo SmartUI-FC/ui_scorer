@@ -3,7 +3,10 @@ from ui_scorer.models.module_score import ModuleScore
 
 class Score:
     score: int = -1
-    modular_scores: list[ModuleScore] = []
+    modular_scores: list[ModuleScore]
+
+    def __init__(self):
+        self.modular_scores = []
 
 
 if __name__ == "__main__":
