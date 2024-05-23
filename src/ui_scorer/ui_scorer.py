@@ -1,4 +1,4 @@
-from ui_scorer.modules import VisualAlignmentScorer
+from ui_scorer.modules import VisualAlignmentScorer, ColorAnalysisScorer
 from ui_scorer.models import Module, Score
 
 
@@ -11,9 +11,14 @@ class UIScorer:
     ) -> None:
         if api_keys is None:
             api_keys = {}
+        
         self.scorers.append(
             VisualAlignmentScorer(api_keys.get("visual_alignment", None))
         )
+        self.scorers.append(
+            ColorAnalysisScorer()
+        )
+
         return
 
     def score(
