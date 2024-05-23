@@ -46,7 +46,7 @@ class ColorAnalysisScorer(Module):
         
         score = delta_sum / len(deltas) / 50.0
 
-        print("Compatibility ", score)
+        # print("Compatibility ", score)
 
         if score < 0.6:
             warning = ColorAnalysisWarning()
@@ -59,6 +59,7 @@ class ColorAnalysisScorer(Module):
     
 
     # COLOR HARMONY SCORING
+    #TODO: Compare all colors to each other
     def rgb_to_hsv(self, rgb):
         color = sRGBColor(rgb[0], rgb[1], rgb[2])
         hsv = convert_color(color, HSVColor)
@@ -73,14 +74,11 @@ class ColorAnalysisScorer(Module):
             hue_diff = abs(hsv[0] - base_hue)
             if hue_diff > 180:
                 hue_diff = 180 - (hue_diff - 180)
-            print("difference ", hue_diff, base_hue)
             total_score += hue_diff
             num_comparisons += 1
 
         average = total_score / num_comparisons
-        print("average", average)
         normalized_score = average / 180
-        print("normalized", normalized_score)
         return normalized_score
 
     def calculate_analogous_score(self, hsv_colors):
@@ -93,7 +91,6 @@ class ColorAnalysisScorer(Module):
             if hue_diff > 180:
                 hue_diff = 180 - (hue_diff - 180)
             score = max(30 - abs(30 - hue_diff), 0) 
-            print("analogous ", score,  hue_diff, base_hue)
             total_score += score
             num_comparisons += 1
 
@@ -111,7 +108,6 @@ class ColorAnalysisScorer(Module):
             if hue_diff > 180:
                 hue_diff = 180 - (hue_diff - 180)
             score = max(120 - abs(120 - hue_diff), 0) 
-            print("triadic ", score,  hue_diff, base_hue)
             total_score += score
             num_comparisons += 1
         
@@ -132,7 +128,7 @@ class ColorAnalysisScorer(Module):
             "triadic": triadic_score 
         }
 
-        print(harmony_score)
+        # print(harmony_score)
         if complementary_score < 0.5 and analogous_score < 0.5 and triadic_score < 0.5:
             warning = ColorAnalysisWarning()
             warning.description = (
@@ -192,7 +188,7 @@ class ColorAnalysisScorer(Module):
         color_thief = ColorThief(image_path)
         dominant_color = color_thief.get_color(quality=1)
         self.palette = list(color_thief.get_palette(color_count=6))
-        print("Palette: ", self.palette)
+        # print("Palette: ", self.palette)
 
         subscores = []
         subscores.append(self.score_color_compatibility())
