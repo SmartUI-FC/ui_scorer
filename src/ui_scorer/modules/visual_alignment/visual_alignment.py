@@ -7,6 +7,7 @@ from ui_scorer.models import Module, ModuleScore, ModuleWarning
 
 ALIGNMENT_THRESHOLD_PERCENT = 5
 MISALIGNMENT_THRESHOLD_PERCENT = 10
+CONFIDENCE_THRESHOLD = 0.75
 CLASSES = (
     "button",
     "heading",
@@ -101,7 +102,13 @@ class VisualAlignmentScorer(Module):
         misalignment_threshold = (
             max(x_dim, y_dim) * MISALIGNMENT_THRESHOLD_PERCENT // 100
         )
-        boxes = list(filter(lambda b: b.class_name in CLASSES, prediction[2]))
+        boxes = list(
+            filter(
+                lambda b: b.class_name in CLASSES
+                and b.confidence > CONFIDENCE_THRESHOLD,
+                prediction[2],
+            )
+        )
 
         # not enough elements
         if len(boxes) <= 1:
