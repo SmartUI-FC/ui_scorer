@@ -191,7 +191,13 @@ class VisualAlignmentScorer(Module):
         )
 
         # convert into warnings
+        seen = set()
         for box1, box2 in all_box_pairs:
+            if (box1.detection_id, box2.detection_id) in seen or (
+                box2.detection_id,
+                box1.detection_id,
+            ) in seen:
+                continue
             warn = VisualAlignmentWarning()
             warn.description = (
                 f"Element '{box1.class_name}' at ({box1.x}, {box1.y}) is not aligned with"
@@ -202,6 +208,7 @@ class VisualAlignmentScorer(Module):
                 (box2.x, box2.y),
             ]
             score.warnings.append(warn)
+            seen.add((box1.detection_id, box2.detection_id))
 
         # calculate score by subtracting error rate from unity
         score.score = 1 - len(score.warnings) / count
