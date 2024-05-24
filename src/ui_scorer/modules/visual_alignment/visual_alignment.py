@@ -47,7 +47,7 @@ class VisualAlignmentScorer(Module):
         min_threshold: int,
         max_threshold: int,
         direction: str,  # "v" for vertical, "h" for horizontal
-    ) -> tuple[int, list[VisualAlignmentWarning]]:
+    ) -> tuple[int, list]:
         comparison_count = 0
         pairs = []
         seen = set()
