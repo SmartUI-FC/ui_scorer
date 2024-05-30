@@ -66,50 +66,50 @@ class ColorAnalysisScorer(Module):
         return np.array([hsv.hsv_h, hsv.hsv_s, hsv.hsv_v])
 
     def calculate_complementary_score(self, hsv_colors):
-        base_hue = hsv_colors[0][0]
         total_score = 0
         num_comparisons = 0
 
-        for hsv in hsv_colors[1:]:
-            hue_diff = abs(hsv[0] - base_hue)
-            if hue_diff > 180:
-                hue_diff = 180 - (hue_diff - 180)
-            total_score += hue_diff
-            num_comparisons += 1
+        for i in range(len(hsv_colors)):
+            for j in range(i + 1, len(hsv_colors)):
+                hue_diff = abs(hsv_colors[i][0] - hsv_colors[j][0])
+                if hue_diff > 180:
+                    hue_diff = 180 - (hue_diff - 180)
+                total_score += hue_diff
+                num_comparisons += 1
 
         average = total_score / num_comparisons
         normalized_score = average / 180
         return normalized_score
 
     def calculate_analogous_score(self, hsv_colors):
-        base_hue = hsv_colors[0][0]
         total_score = 0
         num_comparisons = 0
 
-        for hsv in hsv_colors[1:]:
-            hue_diff = abs(hsv[0] - base_hue)
-            if hue_diff > 180:
-                hue_diff = 180 - (hue_diff - 180)
-            score = max(30 - abs(30 - hue_diff), 0) 
-            total_score += score
-            num_comparisons += 1
+        for i in range(len(hsv_colors)):
+            for j in range(len(hsv_colors)):
+                hue_diff = abs(hsv_colors[i][0] - hsv_colors[j][0])
+                if hue_diff > 180:
+                    hue_diff = 180 - (hue_diff - 180)
+                score = max(30 - abs(30 - hue_diff), 0) 
+                total_score += score
+                num_comparisons += 1
 
         average_score = total_score / num_comparisons
         normalized_score = average_score / 30 
         return normalized_score    
 
     def calculate_triadic_score(self, hsv_colors):
-        base_hue = hsv_colors[0][0]
         total_score = 0
         num_comparisons = 0
 
-        for hsv in hsv_colors[1:]:
-            hue_diff = abs(hsv[0] - base_hue)
-            if hue_diff > 180:
-                hue_diff = 180 - (hue_diff - 180)
-            score = max(120 - abs(120 - hue_diff), 0) 
-            total_score += score
-            num_comparisons += 1
+        for i in range(len(hsv_colors)):
+            for j in range(len(hsv_colors)):
+                hue_diff = abs(hsv_colors[i][0] - hsv_colors[j][0])
+                if hue_diff > 180:
+                    hue_diff = 180 - (hue_diff - 180)
+                score = max(120 - abs(120 - hue_diff), 0) 
+                total_score += score
+                num_comparisons += 1
         
         average_score = total_score / num_comparisons
         normalized_score = average_score / 120 
