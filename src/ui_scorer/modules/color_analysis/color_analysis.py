@@ -157,7 +157,21 @@ class ColorAnalysisScorer(Module):
         analogous_score = self.calculate_analogous_score(hsv_colors)
         triadic_score = self.calculate_triadic_score(hsv_colors)
 
-        if complementary_score < 0.5 and analogous_score < 0.4 and triadic_score < 0.4:
+        complementary_threshold = 0.6
+        analogous_threshold = 0.32
+        triadic_threshold = 0.5
+
+        weighted_complementary_score = min((complementary_score / complementary_threshold), 1)
+        weighted_analogous_score = min((analogous_score / analogous_threshold), 1)
+        weighted_triadic_score = min((triadic_score / triadic_threshold), 1)
+        print(complementary_score, analogous_score, triadic_score)
+        print(weighted_complementary_score, weighted_analogous_score, weighted_triadic_score)
+          
+        self.subscores.append(weighted_analogous_score)
+        self.subscores.append(weighted_complementary_score)
+        self.subscores.append(weighted_triadic_score)
+
+        if weighted_complementary_score < 0.8 and weighted_analogous_score < 0.4 and weighted_triadic_score < 0.4:
             warning = ColorAnalysisWarning()
             warning.description = (
                 f"The color palette is very sparse, try complementary colors for contrast and vibrancy,"
@@ -166,7 +180,7 @@ class ColorAnalysisScorer(Module):
             warning.colors_suggested = [self.hsv_to_rgb(hsv) for hsv in [self.complementary_colors[0], self.analogous_colors[0], self.triadic_colors[0]]]
             self.module_score.warnings.append(warning)
         else:
-            if complementary_score < 0.5 and analogous_score > 0.5:
+            if weighted_complementary_score < 0.7 and weighted_analogous_score > 0.5:
                 warning = ColorAnalysisWarning()
                 warning.description = (
                     f"The color palette lacks some contrast, this might make your website look bland or hard "
@@ -174,7 +188,7 @@ class ColorAnalysisScorer(Module):
                 )
                 warning.colors_suggested = [self.hsv_to_rgb(hsv) for hsv in self.complementary_colors[:2]]
                 self.module_score.warnings.append(warning)
-            if analogous_score < 0.18:
+            if weighted_analogous_score < 0.5:
                 warning = ColorAnalysisWarning()
                 warning.description = (
                     f"The color palette might use some cohesiveness, try adding more similar colors to make "
@@ -182,7 +196,7 @@ class ColorAnalysisScorer(Module):
                 )
                 warning.colors_suggested = [self.hsv_to_rgb(hsv) for hsv in self.analogous_colors[:2]]
                 self.module_score.warnings.append(warning)
-            if triadic_score < 0.3:
+            if weighted_triadic_score < 0.8:
                 warning = ColorAnalysisWarning()
                 warning.description = (
                     f"The color palette might use some balance, using some triadic colors adds balance and "
@@ -191,17 +205,6 @@ class ColorAnalysisScorer(Module):
                 warning.colors_suggested = [self.hsv_to_rgb(hsv) for hsv in self.triadic_colors[:2]]
                 self.module_score.warnings.append(warning)
 
-        complementary_threshold = 0.6
-        analogous_threshold = 0.4
-        triadic_threshold = 0.4
-
-        weighted_complementary_score = min(((complementary_threshold - abs(complementary_threshold - complementary_score)) / complementary_threshold), 1)
-        weighted_analogous_score = min(((analogous_threshold - abs(analogous_threshold - analogous_score)) / analogous_threshold), 1)
-        weighted_triadic_score = min(((triadic_threshold - abs(triadic_threshold - triadic_score)) / triadic_threshold), 1)
-          
-        self.subscores.append(weighted_analogous_score)
-        self.subscores.append(weighted_complementary_score)
-        self.subscores.append(weighted_triadic_score)
 
 
     def calculate_score(self) -> None:
