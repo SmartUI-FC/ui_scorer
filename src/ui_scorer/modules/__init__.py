@@ -1,3 +1,3 @@
 from .visual_alignment import VisualAlignmentScorer
-from .color_consistency import ColorConsistencyScorer
+from .font_analysis import FontAnalysisScorer
 from .color_analysis import ColorAnalysisScorer
