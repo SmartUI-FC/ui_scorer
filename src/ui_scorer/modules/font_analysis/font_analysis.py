@@ -27,7 +27,7 @@ class FontAnalysisScorer(Module):
         
         # Apply thresholding to binarize the image
         _, thresh = cv2.threshold(blur, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
-        
+    
         return thresh
 
 
@@ -61,7 +61,7 @@ class FontAnalysisScorer(Module):
 
         return paragraphs
     
-    def detect_fonts(self, paragraphs: dict, pil_image: Image, confidence_threshold: float=0.6) -> set[str]:
+    def detect_fonts(self, paragraphs: dict, pil_image: Image, confidence_threshold: float=0.4) -> set[str]:
         font_labels = set()  # To store unique font labels
 
         # Iterate over each detected paragraph
@@ -122,10 +122,10 @@ class FontAnalysisScorer(Module):
                 f"No font was detected"
             )   
         elif num_fonts == 1:
-            module_score.score = 0.95
+            module_score.score = 1
             warning.description = (
                 f"Having just one font is fine as long as you make sure you are using "
-                f"different font sizes"
+                f"different font sizes and colors"
             )   
         elif num_fonts == 2:
             module_score.score = 1
