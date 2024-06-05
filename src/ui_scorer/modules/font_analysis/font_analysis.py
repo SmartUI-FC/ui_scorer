@@ -6,7 +6,8 @@ import torch
 import cv2
 import torch.nn.functional as F
 
-
+class FontAnalysisWarning(ModuleWarning):
+    fonts_detected: int = 0
 
 class FontAnalysisScorer(Module):
     def __init__(self) -> None:
@@ -112,7 +113,8 @@ class FontAnalysisScorer(Module):
         num_fonts = len(font_labels)
 
         module_score = ModuleScore(self.__class__.__name__)
-        warning = ModuleWarning()
+        warning = FontAnalysisWarning()
+        warning.fonts_detected = num_fonts
         
         if num_fonts == 0:
             module_score.score = 0
@@ -122,19 +124,14 @@ class FontAnalysisScorer(Module):
         elif num_fonts == 1:
             module_score.score = 0.95
             warning.description = (
-                f"Fonts detected: {num_fonts}\n"
                 f"Having just one font is fine as long as you make sure you are using "
                 f"different font sizes"
             )   
         elif num_fonts == 2:
             module_score.score = 1
-            warning.description = (
-                f"Fonts detected: {num_fonts}\n"
-            )
         elif num_fonts == 3:
             module_score.score = 1
             warning.description = (
-                f"Fonts detected: {num_fonts}\n"
                 f"The maximum recommended number of fonts is 3, be careful if you consider "
                 f"adding another one and try different sizes and colors of the fonts already "
                 f"used instead"
@@ -142,7 +139,6 @@ class FontAnalysisScorer(Module):
         else:
             module_score.score = 0.5
             warning.description = (
-                f"Fonts detected: {num_fonts}\n"
                 f"The maximum recommended number of fonts for a website is 3, "
                 f"consider using different sizes or colors of the same fonts instead"
             )
