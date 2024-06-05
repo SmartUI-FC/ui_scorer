@@ -69,14 +69,14 @@ class ColorAnalysisScorer(Module):
         num_comparisons = 0
 
         for i in range(len(hsv_colors)):
-            add_color = False
+            add_color = True
             for j in range(i + 1, len(hsv_colors)):
                 hue_diff = calc_difference(hsv_colors[i][0], hsv_colors[j][0])
                 total_score += hue_diff
                 num_comparisons += 1
                 
-                if abs(180 - hue_diff) < 15:
-                    add_color = True
+                if abs(180 - hue_diff) < 20:
+                    add_color = False
                 
             if add_color:
                 complementary_color = get_complementary(hsv_colors[i])
@@ -91,7 +91,7 @@ class ColorAnalysisScorer(Module):
         num_comparisons = 0
 
         for i in range(len(hsv_colors)):
-            add_color = False
+            add_color = True
             for j in range(len(hsv_colors)):
                 hue_diff = calc_difference(hsv_colors[i][0], hsv_colors[j][0])
                 
@@ -104,7 +104,7 @@ class ColorAnalysisScorer(Module):
                 num_comparisons += 1
                 
                 if abs(30 - hue_diff) < 10:
-                    add_color = True
+                    add_color = False
             
             if add_color:
                 analogous_color_1, analogous_color_2 = get_analogous(hsv_colors[i])
@@ -120,7 +120,7 @@ class ColorAnalysisScorer(Module):
         num_comparisons = 0
 
         for i in range(len(hsv_colors)):
-            add_color = False
+            add_color = True
             for j in range(len(hsv_colors)):
                 hue_diff = calc_difference(hsv_colors[i][0], hsv_colors[j][0])
 
@@ -134,8 +134,8 @@ class ColorAnalysisScorer(Module):
                 num_comparisons += 1
 
                 if abs(120 - hue_diff) < 10:
-                    add_color = True
-            
+                    add_color = False
+            print("Add triadic ", add_color)
             if add_color:
                 triadic_color_1, triadic_color_2 = get_triadic_colors(hsv_colors[i])
                 self.triadic_colors.append(triadic_color_1)
@@ -227,6 +227,7 @@ class ColorAnalysisScorer(Module):
         dominant_color = color_thief.get_color()
         self.palette = list(color_thief.get_palette(color_count=6))
         # print("Palette: ", self.palette)
+        print(image_path)
         # print("Dominant: ", dominant_color)
 
         self.score_color_compatibility()
