@@ -1,4 +1,4 @@
-from ui_scorer.modules import VisualAlignmentScorer, ColorAnalysisScorer
+from ui_scorer.modules import VisualAlignmentScorer, ColorAnalysisScorer, FontAnalysisScorer
 from ui_scorer.models import Module, Score
 
 
@@ -17,6 +17,9 @@ class UIScorer:
         )
         self.scorers.append(
             ColorAnalysisScorer()
+        )
+        self.scorers.append(
+            FontAnalysisScorer()
         )
 
         return
