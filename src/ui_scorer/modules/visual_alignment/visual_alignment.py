@@ -71,19 +71,23 @@ class VisualAlignmentScorer(Module):
                     box1.detection_id,
                 ) in seen:
                     continue
-                break_inner_loop = False
+                is_aligned = False
+                is_misaligned = False
                 bounds1 = get_box_bounds(box1)
                 bounds2 = get_box_bounds(box2)
                 for bound1 in bounds1:
-                    if break_inner_loop:
+                    if is_aligned:
                         break
                     for bound2 in bounds2:
-                        if break_inner_loop:
+                        if is_aligned:
                             break
                         diff = abs(bound1 - bound2)
-                        if diff > min_threshold and diff < max_threshold:
-                            pairs.append((box1, box2))
-                            break_inner_loop = True
+                        if diff <= min_threshold:
+                            is_aligned = True
+                        elif diff <= max_threshold:
+                            is_misaligned = True
+                if not is_aligned and is_misaligned:
+                    pairs.append((box1, box2))
                 comparison_count += 1
                 seen.add((box1.detection_id, box2.detection_id))
 
